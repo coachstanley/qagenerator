@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYS AI 智能考卷生成器</title>
+    <title>CYS AI 智能考卷生成器 (高階互動配分版)</title>
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- 📚 核心解析與 Word 匯出庫 -->
@@ -18,93 +18,119 @@
         
         <!-- 頂部標題區 -->
         <div class="text-center mb-6 sm:mb-10">
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo-600 mb-2">CYS智能考卷生成系統</h1>
-            <p class="text-slate-500 font-medium text-xs sm:text-base px-2">由張耀宗副校長設計 · 深度結合校本及考評局試題設計</p>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo-600 mb-2">🏛️ CYS 智能 HKDSE 考卷生成系統</h1>
+            <p class="text-slate-500 font-medium text-xs sm:text-base px-2">由張耀宗副校長設計 · 支援「跨課題自訂分數配額」與「單題分值即時手動調校」</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
 
             <!-- 左側設定與教材管理面板 -->
-            <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4 sm:space-y-5 h-fit">
-                <h2 class="text-sm sm:text-base font-bold text-slate-700 border-b pb-2">📂 1. 上載教材 (支援多檔案累積)</h2>
+            <div class="space-y-6">
                 
-                <input type="file" id="multiFileInput" multiple accept=".pdf,.docx,.pptx,.txt" 
-                       class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer border border-dashed border-slate-300 rounded-xl p-2 bg-slate-50">
+                <!-- 卡片 1: 教材管理 -->
+                <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <h2 class="text-sm sm:text-base font-bold text-slate-700 border-b pb-2">📂 1. 上載教材 (支援多檔案累積)</h2>
+                    
+                    <input type="file" id="multiFileInput" multiple accept=".pdf,.docx,.pptx,.txt" 
+                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer border border-dashed border-slate-300 rounded-xl p-2 bg-slate-50">
 
-                <div id="tempFileContainer" class="space-y-1.5 hidden">
-                    <div class="flex justify-between items-center text-xs font-semibold text-slate-600">
-                        <span>待解析檔案清單：</span>
-                        <button id="clearAllBtn" class="text-rose-500 hover:underline text-[11px]">全部清除 ❌</button>
-                    </div>
-                    <div id="tempFileBadges" class="space-y-1 max-h-24 sm:max-h-32 overflow-y-auto"></div>
-                </div>
-
-                <button id="parseBtn" class="w-full bg-slate-200 text-slate-400 font-bold py-2.5 px-3 rounded-xl text-xs transition duration-150 cursor-not-allowed" disabled>
-                    🔍 請先選擇檔案
-                </button>
-
-                <div id="fileListContainer" class="space-y-1.5 hidden border-t pt-3">
-                    <p class="text-xs font-bold text-emerald-700">✅ 已成功載入教材：</p>
-                    <div id="fileBadges" class="space-y-1 max-h-24 sm:max-h-32 overflow-y-auto"></div>
-                </div>
-
-                <div class="flex justify-between items-center text-xs bg-indigo-50 text-indigo-700 p-2.5 rounded-lg">
-                    <span>教材總字數：</span>
-                    <span id="charCount" class="font-bold">0 字</span>
-                </div>
-
-                <h2 class="text-sm sm:text-base font-bold text-slate-700 border-b pb-2 pt-1">⚙️ 2. DSE 考核規格設定</h2>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 text-slate-600">學生年級 / 階段</label>
-                        <select id="grade" class="w-full p-2 border rounded-lg bg-white text-xs font-bold text-indigo-700 focus:ring-2 focus:ring-indigo-500">
-                            <option value="中一">中一 (Sec 1 - 著重生活直觀脈絡)</option>
-                            <option value="中二">中二 (Sec 2 - 簡單描述與實務應用)</option>
-                            <option value="中三">中三 (Sec 3 - 概念關聯與因果解釋)</option>
-                            <option value="中四">中四 (Sec 4 - 高中基礎與技術架構)</option>
-                            <option value="中五">中五 (Sec 5 - DSE 跨單元實戰剖析)</option>
-                            <option value="中六">中六 (Sec 6 - 考評局高難度個案模擬)</option>
-                            <option value="DSE程度" selected>DSE程度</option>
-                        </select>
+                    <div id="tempFileContainer" class="space-y-1.5 hidden">
+                        <div class="flex justify-between items-center text-xs font-semibold text-slate-600">
+                            <span>待解析檔案清單：</span>
+                            <button id="clearAllBtn" class="text-rose-500 hover:underline text-[11px]">全部清除 ❌</button>
+                        </div>
+                        <div id="tempFileBadges" class="space-y-1 max-h-24 sm:max-h-32 overflow-y-auto"></div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 text-slate-600">題目深度 / 考核難度</label>
-                        <select id="difficulty" class="w-full p-2 border rounded-lg bg-white text-xs">
-                            <option value="基本程度">基本程度 (著重情境基本知識定位)</option>
-                            <option value="進階程度" selected>進階程度 (深度情境分析與多重限制推論)</option>
-                            <option value="混合程度">混合程度 (50% 基礎認知 + 50% 個案實戰)</option>
-                        </select>
+                    <button id="parseBtn" class="w-full bg-slate-200 text-slate-400 font-bold py-2.5 px-3 rounded-xl text-xs transition duration-150 cursor-not-allowed" disabled>
+                        🔍 請先選擇檔案
+                    </button>
+
+                    <div id="fileListContainer" class="space-y-1.5 hidden border-t pt-3">
+                        <p class="text-xs font-bold text-emerald-700">✅ 已成功載入教材：</p>
+                        <div id="fileBadges" class="space-y-1 max-h-24 sm:max-h-32 overflow-y-auto"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs bg-indigo-50 text-indigo-700 p-2.5 rounded-lg">
+                        <span>教材總字數：</span>
+                        <span id="charCount" class="font-bold">0 字</span>
                     </div>
                 </div>
 
-                <div class="space-y-2 text-xs">
-                    <div class="flex items-center justify-between">
-                        <span>多項選擇題 (MC，情境小題，每題1分)</span>
-                        <input type="number" id="numMc" class="w-14 p-1 border rounded text-center" value="3" min="0">
+                <!-- 🎯 卡片 2: 課題與分數配額設定 (全新引入) -->
+                <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-700">📁 2. 課題考核分數配額</h2>
+                        <button id="addTopicBtn" class="text-indigo-600 hover:text-indigo-800 text-xs font-bold flex items-center space-x-0.5">
+                            <span>手動新增 ➕</span>
+                        </button>
                     </div>
-                    <div class="flex items-center justify-between">
-                        <span>是非題 (情境辨析，每題1分)</span>
-                        <input type="number" id="numTf" class="w-14 p-1 border rounded text-center" value="2" min="0">
+                    
+                    <div id="topicContainer" class="space-y-2 max-h-48 overflow-y-auto">
+                        <p id="noTopicPrompt" class="text-xs text-slate-400 text-center py-4">請上載教材，系統會自動將檔案名添加為課題；您亦可點擊上方手動新增。</p>
                     </div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-semibold text-indigo-700">供詞填空題 (專業詞庫，每題1分)</span>
-                        <input type="number" id="numBlank" class="w-14 p-1 border rounded text-center font-semibold" value="2" min="0">
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-semibold text-indigo-700">短問答題 (詳盡引導，每題1-4分)</span>
-                        <input type="number" id="numShort" class="w-14 p-1 border rounded text-center font-semibold" value="2" min="0">
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-semibold text-indigo-700">長問答題 (詳盡個案研習，全題約6分)</span>
-                        <input type="number" id="numLong" class="w-14 p-1 border rounded text-center font-semibold" value="1" min="0">
+
+                    <div class="flex justify-between items-center text-xs bg-slate-100 p-2 rounded-lg font-semibold text-slate-700">
+                        <span>課題預期總分：</span>
+                        <span><span id="topicTotalScoreVal" class="font-bold text-indigo-600">0</span> 分</span>
                     </div>
                 </div>
 
-                <button id="generateBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-150 text-sm">
-                    🚀 生成全新試卷 (詳盡情境)
-                </button>
+                <!-- 卡片 3: DSE 題型規格 -->
+                <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4 h-fit">
+                    <h2 class="text-sm sm:text-base font-bold text-slate-700 border-b pb-2">⚙️ 3. DSE 考核規格設定</h2>
+                    
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-slate-600">學生年級 / 階段</label>
+                            <select id="grade" class="w-full p-2 border rounded-lg bg-white text-xs font-bold text-indigo-700 focus:ring-2 focus:ring-indigo-500">
+                                <option value="中一">中一 (Sec 1 - 著重生活直觀脈絡)</option>
+                                <option value="doc">中二 (Sec 2 - 簡單描述與實務應用)</option>
+                                <option value="中三">中三 (Sec 3 - 概念關聯與因果解釋)</option>
+                                <option value="中四">中四 (Sec 4 - 高中基礎與技術架構)</option>
+                                <option value="中五">中五 (Sec 5 - DSE 跨單元實戰剖析)</option>
+                                <option value="中六">中六 (Sec 6 - 考評局高難度個案模擬)</option>
+                                <option value="DSE程度" selected>DSE程度 (100% 官方標準真實情境深度)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-slate-600">題目深度 / 考核難度</label>
+                            <select id="difficulty" class="w-full p-2 border rounded-lg bg-white text-xs">
+                                <option value="基本程度">基本程度 (著重情境基本知識定位)</option>
+                                <option value="進階程度" selected>進階程度 (深度情境分析與多重限制推論)</option>
+                                <option value="混合程度">混合程度 (50% 基礎認知 + 50% 個案實戰)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span>多項選擇題 (MC，每題1分)</span>
+                            <input type="number" id="numMc" class="w-14 p-1 border rounded text-center" value="3" min="0">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>是非題 (情境辨析，每題1分)</span>
+                            <input type="number" id="numTf" class="w-14 p-1 border rounded text-center" value="2" min="0">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-indigo-700">供詞填空題 (每題1分)</span>
+                            <input type="number" id="numBlank" class="w-14 p-1 border rounded text-center font-semibold" value="2" min="0">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-indigo-700">短問答題 (每題1-4分)</span>
+                            <input type="number" id="numShort" class="w-14 p-1 border rounded text-center font-semibold" value="2" min="0">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-indigo-700">長問答題 (全題約6分)</span>
+                            <input type="number" id="numLong" class="w-14 p-1 border rounded text-center font-semibold" value="1" min="0">
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-150 text-sm">
+                        🚀 生成全新試卷 (分課題配分)
+                    </button>
+                </div>
             </div>
 
             <!-- 右側：試卷預覽與 Word 導出 -->
@@ -117,7 +143,7 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <h2 class="text-base sm:text-xl font-bold text-slate-700">📄 試卷預覽</h2>
                                 <span id="totalScoreBadge" class="bg-indigo-100 text-indigo-800 text-[11px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full hidden">
-                                    📋 全卷總分：<span id="totalScoreValue">0</span> 分
+                                    📋 全卷實時總分：<span id="totalScoreValue">0</span> 分
                                 </span>
                             </div>
                             
@@ -139,18 +165,18 @@
                         
                         <div id="loading" class="hidden text-center py-24">
                             <div class="animate-spin rounded-full h-10 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
-                            <p class="text-xs sm:text-sm text-slate-500 font-medium px-4">AI 正在深度建構真實生活個案情境、精雕題目文字表述與評分標準，請稍候...</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium px-4">AI 正在深度建構跨課題個案、分析分數權重，請稍候...</p>
                         </div>
 
                         <div id="previewArea" class="space-y-6">
-                            <p class="text-center text-slate-400 py-24 text-xs sm:text-sm px-4">尚未載入教材。請於左側選取檔案並點擊「解析」，然後點擊「生成全新試卷」。</p>
+                            <p class="text-center text-slate-400 py-24 text-xs sm:text-sm px-4">尚未載入教材。請於左側上載檔案並進行課題配分設定，然後點擊「生成全新試卷」。</p>
                         </div>
                     </div>
 
                     <!-- 底部精挑細選工具列 -->
                     <div id="editorToolbar" class="mt-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 hidden">
                         <div class="text-xs text-slate-500 text-center sm:text-left">
-                            💡 <b>操作提示：</b>您可以取消勾選不滿意的題目，點擊右側按鈕讓 AI 重新生成並取代它們，已被勾選保留的好題將會被鎖定不動！
+                            💡 <b>操作提示：</b>您可以手動調校右側每題的分數框，上方全卷實時總分與下載的 Word 會<b>秒級同步連動更新</b>！亦可取消勾選不好的題目重新生成替換。
                         </div>
                         <button id="replaceBtn" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-md transition duration-150 flex items-center justify-center space-x-1.5">
                             <span>🔄 重新生成未勾選題目</span>
@@ -171,6 +197,7 @@
         let parsedMaterials = [];
         let aggregatedMaterialText = "";
         let currentQuestions = [];
+        let topicList = []; // 儲存課題數組：{ id: 'xxx', name: '課題名稱', score: 10 }
 
         const fileInput = document.getElementById('multiFileInput');
         const parseBtn = document.getElementById('parseBtn');
@@ -184,7 +211,13 @@
         const totalScoreValue = document.getElementById('totalScoreValue');
         const editorToolbar = document.getElementById('editorToolbar');
         const replaceBtn = document.getElementById('replaceBtn');
+        
+        const topicContainer = document.getElementById('topicContainer');
+        const noTopicPrompt = document.getElementById('noTopicPrompt');
+        const topicTotalScoreVal = document.getElementById('topicTotalScoreVal');
+        const addTopicBtn = document.getElementById('addTopicBtn');
 
+        // 1. 累積選取檔案
         fileInput.addEventListener('change', () => {
             Array.from(fileInput.files).forEach(file => {
                 if (!pendingFiles.some(f => f.name === file.name && f.size === file.size) &&
@@ -228,6 +261,7 @@
             renderPendingList();
         });
 
+        // 2. 解析多格式檔案，解析成功後，自動添加為課題！
         parseBtn.addEventListener('click', async () => {
             if (!pendingFiles.length) return;
             fileListContainer.classList.remove('hidden');
@@ -246,6 +280,11 @@
                     else throw new Error("不支援格式");
 
                     parsedMaterials.push({ fileName: file.name, text: fileText });
+                    
+                    // 🎯 自動添加為課題，預設配額 10 分
+                    const cleanTopicName = file.name.replace(/\.[^/.]+$/, ""); // 去除副檔名
+                    addTopicItem(cleanTopicName, 10);
+
                     rebuildAggregatedText();
                 } catch (err) {
                     badge.className = "flex justify-between items-center text-xs bg-rose-50 text-rose-800 p-1.5 rounded border border-rose-200";
@@ -322,6 +361,62 @@
             return slideTexts.join("\n");
         }
 
+        // 🎯 課題管理函數 (多課題增刪改)
+        function addTopicItem(name, score) {
+            const topicId = "topic_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
+            topicList.push({ id: topicId, name: name, score: score });
+            renderTopics();
+        }
+
+        addTopicBtn.addEventListener('click', () => {
+            addTopicItem("新自訂課題", 10);
+        });
+
+        window.deleteTopic = function(id) {
+            topicList = topicList.filter(t => t.id !== id);
+            renderTopics();
+        };
+
+        window.updateTopicName = function(id, val) {
+            const topic = topicList.find(t => t.id === id);
+            if (topic) topic.name = val;
+        };
+
+        window.updateTopicScore = function(id, val) {
+            const topic = topicList.find(t => t.id === id);
+            if (topic) {
+                topic.score = parseInt(val) || 0;
+                calculateTopicTotalScore();
+            }
+        };
+
+        function calculateTopicTotalScore() {
+            const sum = topicList.reduce((acc, t) => acc + t.score, 0);
+            topicTotalScoreVal.innerText = sum;
+        }
+
+        function renderTopics() {
+            if (topicList.length > 0) {
+                noTopicPrompt.classList.add('hidden');
+            } else {
+                noTopicPrompt.classList.remove('hidden');
+            }
+
+            topicContainer.innerHTML = "";
+            topicList.forEach(t => {
+                const div = document.createElement('div');
+                div.className = "flex items-center space-x-2 bg-slate-50 p-2 rounded-lg border border-slate-100";
+                div.innerHTML = 
+                    "<input type='text' value='" + t.name + "' onchange='updateTopicName(\"" + t.id + "\", this.value)' class='w-2/3 text-xs p-1 border rounded bg-white text-slate-700 font-semibold focus:ring-1 focus:ring-indigo-500'>" +
+                    "<input type='number' value='" + t.score + "' onchange='updateTopicScore(\"" + t.id + "\", this.value)' class='w-1/4 text-xs p-1 border rounded text-center bg-white text-indigo-700 font-bold' min='0'>" +
+                    "<span class='text-slate-400 text-xs font-semibold'>分</span>" +
+                    "<button onclick='deleteTopic(\"" + t.id + "\")' class='text-rose-500 hover:text-rose-700 text-xs font-bold pl-1'>❌</button>";
+                topicContainer.appendChild(div);
+            });
+            calculateTopicTotalScore();
+        }
+
+        // 3. 呼叫 AI 生成全新 DSE 試卷
         document.getElementById('generateBtn').addEventListener('click', async () => {
             if (!parsedMaterials.length) {
                 alert("請先上載並完成解析教材！");
@@ -337,6 +432,7 @@
             );
         });
 
+        // 核心出題請求函數
         async function fetchQuestions(mc, tf, blank, short, long, excluded) {
             const previewArea = document.getElementById('previewArea');
             previewArea.innerHTML = "";
@@ -358,7 +454,8 @@
                         blankCount: blank,
                         shortCount: short,
                         longCount: long,
-                        excludedQuestions: excluded
+                        excludedQuestions: excluded,
+                        topics: topicList // 🎯 將課題分數目標傳入後端限制 AI
                     })
                 });
 
@@ -405,7 +502,24 @@
             }
         }
 
-        // 4. 渲染網頁預覽（特別優化長篇個案背景閱讀體驗）
+        // 🎯 手動修改單題分值時，即時更新記憶體與累算總分
+        window.changeQuestionScore = function(index, val) {
+            const parsedScore = parseInt(val) || 0;
+            currentQuestions[index].score = parsedScore;
+            recalculateTotalScore();
+        };
+
+        function recalculateTotalScore() {
+            let total = 0;
+            currentQuestions.forEach(q => {
+                if (q.keep) {
+                    total += (parseInt(q.score) || 0);
+                }
+            });
+            totalScoreValue.innerText = total;
+        }
+
+        // 4. 渲染網頁預覽（支援「局部手動分數調校」與連動計算）
         function renderPreview(questions) {
             const container = document.getElementById('previewArea');
             container.innerHTML = "";
@@ -424,22 +538,27 @@
                 const questionType = (q.type || q.Type || "題目").toUpperCase();
                 const questionText = q.questionText || q.question_text || q.question || "請閱讀教材後回答問題";
                 const questionScore = parseInt(q.score) || 1;
+                const questionTopic = q.topic || q.Topic || "綜合課題";
                 totalScore += questionScore;
 
                 const isChecked = q.keep ? "checked" : "";
                 let cardClass = "border-b border-slate-100 pb-6 transition-opacity duration-150 " + (q.keep ? "opacity-100" : "opacity-40");
 
-                let headerHtml = "<div class='flex items-center justify-between gap-1 mb-2'>" +
+                // 🎯 核心 RWD 分數調整框：增加單題修改輸入框 `onchange="changeQuestionScore()"`
+                let headerHtml = "<div class='flex flex-wrap items-center justify-between gap-2 mb-2'>" +
                                     "<div class='flex items-center space-x-2.5'>" +
                                         "<input type='checkbox' id='keep_check_" + idx + "' onchange='toggleKeep(" + idx + ")' " + isChecked + " class='w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer'>" +
                                         "<label for='keep_check_" + idx + "' class='text-[11px] sm:text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded cursor-pointer hover:bg-indigo-100'>第 " + (idx + 1) + " 題 · [" + questionType + "]</label>" +
+                                        "<span class='text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded border truncate max-w-[120px] sm:max-w-xs'>🎯 課題: " + questionTopic + "</span>" +
                                     "</div>" +
-                                    "<span class='text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded'>" +
-                                        "[" + questionScore + " 分] " + (questionType === 'LONG' ? '(含詳盡個案研習與子分題)' : '') +
-                                    "</span>" +
+                                    "<div class='flex items-center space-x-1'>" +
+                                        "<span class='text-xs font-bold text-slate-500'>分值:</span>" +
+                                        "<input type='number' value='" + questionScore + "' onchange='changeQuestionScore(" + idx + ", this.value)' class='w-12 text-xs p-1 border rounded text-center bg-white text-indigo-700 font-bold focus:ring-1 focus:ring-indigo-500' min='0'>" +
+                                        "<span class='text-xs font-semibold text-slate-400'>分 " + (questionType === 'LONG' ? '(含子分題)' : '') + "</span>" +
+                                    "</div>" +
                                  "</div>";
                 
-                // 💡 若為結構性長題，將個案背景放入雅緻的專屬引言情境卡片中
+                // 長題情境
                 let questionTextHtml = "";
                 if (questionType === 'LONG' && questionText.indexOf("【情境個案") !== -1) {
                     const parts = questionText.split(/(?=\n\n\([a-z]\))/i);
@@ -507,7 +626,7 @@
                     answerHtml += "<div class='mt-3 ml-6 sm:ml-7 p-3.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs space-y-1.5 text-emerald-900 leading-relaxed'>" +
                         "<p class='whitespace-pre-line font-medium'><b>🔑 建議答案：</b>\n" + (q.answer || '無') + "</p>";
                     if (q.explanation) {
-                        answerHtml += "<p class='whitespace-pre-line mt-1.5 text-emerald-800'><b>💡 考評局評分規準 (Marking Scheme)：</b>\n" + q.explanation + "</p>";
+                        answerHtml += "<p class='whitespace-pre-line mt-1.5 text-emerald-800'><b>💡 評分規準 (Marking Scheme)：</b>\n" + q.explanation + "</p>";
                     }
                     answerHtml += "</div>";
                 }
@@ -533,6 +652,7 @@
                 card.classList.remove("opacity-100");
                 card.classList.add("opacity-40");
             }
+            recalculateTotalScore();
         };
 
         replaceBtn.addEventListener('click', async () => {
@@ -578,11 +698,11 @@
                 return;
             }
 
-            let totalScore = exportList.reduce((acc, q) => acc + (parseInt(q.score) || 1), 0);
+            let totalScore = exportList.reduce((acc, q) => acc + (parseInt(q.score) || 0), 0);
 
             const docChildren = [
                 new Paragraph({
-                    text: "模擬評估試卷" + (isTeacherVersion ? " (評分參考 / Marking Scheme)" : " (學生試卷)"),
+                    text: "香港中學文憑考試 模擬評估試卷" + (isTeacherVersion ? " (評分參考 / Marking Scheme)" : " (學生試卷)"),
                     heading: HeadingLevel.HEADING_1,
                     alignment: AlignmentType.CENTER
                 }),
@@ -600,13 +720,13 @@
 
                 const lines = rawQuestionText.split('\n').filter(line => line.trim() !== '');
 
-                // 題號與第一行
+                // 題號與第一行 (使用實時調整後的分數)
                 docChildren.push(new Paragraph({
                     children: [
                         new TextRun({ text: (idx + 1) + ". ", bold: true }),
                         new TextRun({ text: (lines[0] || ""), bold: (questionType === 'LONG') }),
                         new TextRun({ 
-                            text: "  (" + questionScore + "分" + (questionType === 'LONG' ? '，含個案與分題' : '') + ")", 
+                            text: "  (" + questionScore + "分" + (questionType === 'LONG' ? '，含多層分題' : '') + ")", 
                             bold: true, 
                             color: "555555" 
                         })
@@ -689,7 +809,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = isTeacherVersion ? "評分參考(Marking).docx" : "模擬試卷_學生版.docx";
+            a.download = isTeacherVersion ? "HKDSE_模擬試卷_評分參考(Marking).docx" : "HKDSE_模擬試卷_學生版.docx";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
